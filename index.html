@@ -1,289 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="An interactive guide to Type-0 Unrestricted Grammar, the Chomsky Hierarchy, production rules, and Turing Machines." />
-  <meta name="theme-color" content="#0b1020" />
-  <title>Unrestricted Grammar — A Guide to Type-0 Languages</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <script src="js/script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unrestricted Grammar — Type-0 in the Chomsky Hierarchy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="top">
-    <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="Unrestricted Grammar home">
-        <span class="brand-mark">U<span>G</span></span>
-        <span class="brand-name">FORMAL<span>LANGUAGES</span></span>
-      </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a href="#overview">Overview</a>
-        <a href="#hierarchy">Chomsky hierarchy</a>
-        <a href="#rules">Production rules</a>
-        <a href="#machine">Turing machine</a>
-        <a href="#quiz">Quick quiz</a>
-      </nav>
-      <a class="nav-cta" href="#overview">Explore topic <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
+<div id="progress" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="#home">Σ&nbsp;Type-0</a>
+  <button id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav id="menu" aria-label="Main"></nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="en">EN</button><button data-lang="id">ID</button>
+  </div>
+</header>
 
-  <main id="main">
-    <section class="hero section-dark">
-      <div class="hero-grid container">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> THEORY OF COMPUTATION · TYPE 0</div>
-          <h1>The grammar<br />with <em>no restrictions.</em></h1>
-          <p class="hero-lead">Explore how unrestricted production rules generate languages, where Type-0 grammar sits in the Chomsky Hierarchy, and why its computational counterpart is the Turing Machine.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#overview">Start learning <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#rules">See a production rule <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-meta">
-            <div><strong>TYPE 0</strong><span>Grammar class</span></div>
-            <div><strong>TM</strong><span>Recognizing model</span></div>
-            <div><strong>RE</strong><span>Language class</span></div>
-          </div>
-        </div>
-        <div class="hero-visual" aria-label="Abstract illustration of symbols and a Turing machine tape">
-          <div class="visual-orbit orbit-one"></div>
-          <div class="visual-orbit orbit-two"></div>
-          <div class="visual-label label-top">PRODUCTION SYSTEM</div>
-          <div class="symbol-card symbol-card-a"><span class="symbol-tag">START</span><strong>S</strong></div>
-          <div class="symbol-arrow">→</div>
-          <div class="symbol-card symbol-card-b"><span class="symbol-tag">RULE</span><strong>α <i>→</i> β</strong></div>
-          <div class="visual-tape">
-            <div class="tape-head"><span></span></div>
-            <div class="tape-cells"><b>x</b><b>A</b><b>B</b><b>y</b><b class="faded">□</b></div>
-            <div class="tape-caption">TURING MACHINE · TAPE</div>
-          </div>
-          <div class="floating-chip chip-left">α contains a nonterminal</div>
-          <div class="floating-chip chip-right">β may be ε</div>
-          <div class="visual-index">01 / 04</div>
-        </div>
-      </div>
-      <div class="hero-bottom container"><span>AN INTERACTIVE LEARNING NOTE</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
-    </section>
+<main>
+<section id="home" class="hero">
+  <p class="tag" data-k="heroTag"></p>
+  <h1 data-k="heroTitle"></h1>
+  <p class="sub" data-k="heroSub"></p>
+  <div data-k="heroBody" class="prose"></div>
+  <div class="row"><a class="btn" href="#overview" data-k="btnExplore"></a><a class="btn ghost" href="#video" data-k="btnWatch"></a></div>
+  <pre class="viz" aria-label="Chomsky hierarchy">Type 3 ⊂ Type 2 ⊂ Type 1 ⊂ Type 0
+ FA     PDA     LBA      TM</pre>
+</section>
 
-    <section class="section section-overview" id="overview">
-      <div class="container two-col">
-        <div>
-          <div class="section-kicker">01 / THE BIG IDEA</div>
-          <h2>What is <em>Unrestricted Grammar?</em></h2>
-          <p class="section-intro">Unrestricted Grammar is a formal grammar in which production rules have very few structural restrictions. It is also called <strong>Type-0 Grammar</strong> or <strong>phrase-structure grammar</strong>.</p>
-          <p>It describes how strings in a language can be generated by repeatedly replacing parts of a string according to production rules. Unlike more restricted grammar types, a Type-0 rule can rewrite several symbols at once and can even make the string shorter.</p>
-          <div class="callout callout-accent">
-            <span class="callout-icon">!</span>
-            <div><strong>One important limitation</strong><p>“Unrestricted” does not mean anything goes. The left-hand side must be non-empty and must contain at least one nonterminal.</p></div>
-          </div>
-        </div>
-        <aside class="definition-card">
-          <div class="card-topline"><span>FORMAL DEFINITION</span><span class="tiny-pill">TYPE 0</span></div>
-          <div class="tuple">G = (N, Σ, P, S)</div>
-          <div class="definition-list">
-            <div><span class="math-symbol">N</span><p><strong>Nonterminals</strong><small>Symbols that can be rewritten.</small></p></div>
-            <div><span class="math-symbol">Σ</span><p><strong>Terminals</strong><small>Symbols that appear in final strings.</small></p></div>
-            <div><span class="math-symbol">P</span><p><strong>Production rules</strong><small>The rewriting rules of the grammar.</small></p></div>
-            <div><span class="math-symbol">S</span><p><strong>Start symbol</strong><small>The initial nonterminal.</small></p></div>
-          </div>
-          <div class="rule-definition">
-            <div class="rule-definition-title">GENERAL PRODUCTION RULE</div>
-            <div class="big-rule">α <span>→</span> β</div>
-            <div class="rule-constraints"><span>α ∈ (N ∪ Σ)<sup>+</sup></span><span>β ∈ (N ∪ Σ)<sup>*</sup></span></div>
-            <p>α must contain at least one nonterminal. β may be any string, including the empty string ε.</p>
-          </div>
-        </aside>
-      </div>
-    </section>
+<section id="overview"><h2 data-k="h2"></h2><div class="prose" data-k="s2"></div><div id="ruleCards" class="grid"></div><h3 data-k="h2chars"></h3><div class="prose" data-k="s2chars"></div></section>
 
-    <section class="section section-hierarchy" id="hierarchy">
-      <div class="container">
-        <div class="section-heading centered">
-          <div class="section-kicker">02 / THE CHOMSKY HIERARCHY</div>
-          <h2>Four grammars. <em>Four levels of power.</em></h2>
-          <p class="section-intro">The Chomsky Hierarchy classifies formal grammars by the restrictions placed on their production rules. Type 0 has the fewest restrictions.</p>
-        </div>
-        <div class="hierarchy-layout">
-          <div class="hierarchy-visual" aria-label="Nested hierarchy: Type 3 inside Type 2 inside Type 1 inside Type 0">
-            <div class="nest nest-0"><span class="nest-label">TYPE 0 <small>UNRESTRICTED</small></span>
-              <div class="nest nest-1"><span class="nest-label">TYPE 1 <small>CONTEXT-SENSITIVE</small></span>
-                <div class="nest nest-2"><span class="nest-label">TYPE 2 <small>CONTEXT-FREE</small></span>
-                  <div class="nest nest-3"><span class="nest-label">TYPE 3 <small>REGULAR</small></span><span class="nest-core">FA</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="hierarchy-caption">LANGUAGE CLASSES ARE NESTED</div>
-          </div>
-          <div class="hierarchy-explain">
-            <div class="hierarchy-note"><span class="note-line"></span><p>Every Type-3 language is Type 2; every Type-2 language is Type 1; and every Type-1 language is Type 0. The inclusions are strict.</p></div>
-            <div class="machine-key"><span class="key-dot key-0"></span><div><strong>Type 0</strong><small>Turing Machine</small></div></div>
-            <div class="machine-key"><span class="key-dot key-1"></span><div><strong>Type 1</strong><small>Linear Bounded Automaton</small></div></div>
-            <div class="machine-key"><span class="key-dot key-2"></span><div><strong>Type 2</strong><small>Pushdown Automaton</small></div></div>
-            <div class="machine-key"><span class="key-dot key-3"></span><div><strong>Type 3</strong><small>Finite Automaton</small></div></div>
-          </div>
-        </div>
+<section id="hierarchy"><h2 data-k="h3"></h2><div class="prose" data-k="s3"></div>
+  <div id="typeTabs" class="tabs" role="tablist"></div><div id="typeBody" class="card"></div>
+  <h3 data-k="h3tbl"></h3><div class="scroll" data-k="tbl"></div><div class="prose" data-k="s3end"></div></section>
 
-        <div class="table-wrap">
-          <table class="comparison-table">
-            <thead><tr><th>TYPE</th><th>GRAMMAR</th><th>TYPICAL PRODUCTION FORM</th><th>RECOGNIZER</th></tr></thead>
-            <tbody>
-              <tr class="type-row type-0"><td><span class="type-badge">0</span></td><td><strong>Unrestricted</strong><small>Fewest restrictions</small></td><td><code>α → β</code><small>α contains ≥ 1 nonterminal</small></td><td><strong>Turing Machine</strong></td></tr>
-              <tr><td><span class="type-badge type-badge-1">1</span></td><td><strong>Context-Sensitive</strong><small>Context can matter</small></td><td><code>αAβ → αγβ</code><small>γ ≠ ε; non-contracting</small></td><td><strong>Linear Bounded Automaton</strong></td></tr>
-              <tr><td><span class="type-badge type-badge-2">2</span></td><td><strong>Context-Free</strong><small>One nonterminal on left</small></td><td><code>A → γ</code></td><td><strong>Pushdown Automaton</strong></td></tr>
-              <tr><td><span class="type-badge type-badge-3">3</span></td><td><strong>Regular</strong><small>Linear productions</small></td><td><code>A → aB</code> or <code>A → a</code></td><td><strong>Finite Automaton</strong></td></tr>
-            </tbody>
-          </table>
-          <p class="table-footnote">Notation: A is a nonterminal; a is a terminal; α, β, and γ are strings of grammar symbols. Type-1 grammars may have the special rule S → ε if S never appears on a right-hand side. The table shows common forms; equivalent formal definitions are also used.</p>
-        </div>
-        <div class="comparison-cards">
-          <article class="mini-card"><div class="mini-card-top"><span class="mini-number">TYPE 3</span><span class="mini-icon">↗</span></div><h3>Regular Grammar</h3><p>Produces regular languages. A finite automaton recognizes them using a finite number of states.</p><div class="mini-rule">A → aB &nbsp; | &nbsp; A → a</div></article>
-          <article class="mini-card"><div class="mini-card-top"><span class="mini-number">TYPE 2</span><span class="mini-icon">⌘</span></div><h3>Context-Free Grammar</h3><p>The left side is a single nonterminal. A pushdown automaton recognizes the language using a stack.</p><div class="mini-rule">A → γ</div></article>
-          <article class="mini-card"><div class="mini-card-top"><span class="mini-number">TYPE 1</span><span class="mini-icon">▤</span></div><h3>Context-Sensitive Grammar</h3><p>Rewriting depends on surrounding context. A linear bounded automaton recognizes the language.</p><div class="mini-rule">αAβ → αγβ</div></article>
-          <article class="mini-card mini-card-highlight"><div class="mini-card-top"><span class="mini-number">TYPE 0</span><span class="mini-icon">∞</span></div><h3>Unrestricted Grammar</h3><p>The left side can contain multiple symbols, and the right side may be shorter or empty.</p><div class="mini-rule">α → β</div></article>
-        </div>
-      </div>
-    </section>
+<section id="rules"><h2 data-k="h4"></h2><div class="prose" data-k="s4"></div>
+  <div id="sim" class="card"></div><div class="prose" data-k="s4end"></div></section>
 
-    <section class="section section-rules" id="rules">
-      <div class="container">
-        <div class="section-heading">
-          <div class="section-kicker">03 / PRODUCTION RULES</div>
-          <h2>How does a rule <em>work?</em></h2>
-          <p class="section-intro">A production rule replaces an occurrence of its left-hand side with its right-hand side. Let's follow a complete derivation.</p>
-        </div>
-        <div class="rule-lab">
-          <div class="lab-main">
-            <div class="lab-header"><div><span class="lab-eyebrow">INTERACTIVE EXAMPLE</span><h3>Watch a string take shape</h3></div><span class="live-dot">LIVE DEMO</span></div>
-            <div class="grammar-rules">
-              <div class="grammar-label">GRAMMAR RULES <span>G</span></div>
-              <div class="grammar-rule"><code>S</code><span>→</span><code>xABy</code><small>Rule 1</small></div>
-              <div class="grammar-rule"><code>AB</code><span>→</span><code>c</code><small>Rule 2</small></div>
-            </div>
-            <div class="derivation-stage">
-              <div class="stage-top"><span>DERIVATION</span><span id="stepCount">STEP 0 / 2</span></div>
-              <div class="derivation-display" id="derivationDisplay" aria-live="polite"><span class="token nonterminal">S</span></div>
-              <p class="step-explanation" id="stepExplanation">Begin with the start symbol S. Select “Next step” to apply the first production.</p>
-              <div class="step-track"><span class="track-fill" id="trackFill"></span><i class="track-point active"></i><i class="track-point"></i><i class="track-point"></i></div>
-              <div class="lab-controls">
-                <button class="button button-primary" id="nextStep">Next step <span aria-hidden="true">→</span></button>
-                <button class="button button-outline" id="autoPlay">Auto play <span aria-hidden="true">▷</span></button>
-                <button class="button button-ghost" id="resetDerivation">↺ Reset</button>
-              </div>
-            </div>
-          </div>
-          <aside class="lab-aside">
-            <div class="aside-number">RULE <span>02</span></div>
-            <h3>Why is this rule unrestricted?</h3>
-            <p>Look closely at the second rule:</p>
-            <div class="aside-rule"><span>AB</span><b>→</b><span>c</span></div>
-            <ul class="check-list">
-              <li><span>✓</span> The left side has <strong>two</strong> nonterminals.</li>
-              <li><span>✓</span> The right side has only <strong>one</strong> terminal.</li>
-              <li><span>✓</span> The string becomes shorter (2 symbols → 1).</li>
-            </ul>
-            <div class="aside-warning"><strong>Why it matters</strong><p>These features are not allowed in Type 1, Type 2, or Type 3 production rules.</p></div>
-          </aside>
-        </div>
-        <div class="concept-strip">
-          <div><span class="strip-symbol">⇒</span><div><strong>Derivation</strong><p>One valid application of a production rule.</p></div></div>
-          <div><span class="strip-symbol">⇒*</span><div><strong>Zero or more steps</strong><p>A sequence of derivations from the start symbol.</p></div></div>
-          <div><span class="strip-symbol">L(G)</span><div><strong>Generated language</strong><p>All terminal strings derivable from S.</p></div></div>
-        </div>
-        <div class="language-definition"><span class="formula-label">THE LANGUAGE GENERATED BY G</span><div class="language-formula">L(G) = { w ∈ Σ* <span>|</span> S ⇒* w }</div><p>A string belongs to L(G) when it can be derived from S and contains only terminal symbols.</p></div>
-      </div>
-    </section>
+<section id="tm"><h2 data-k="h5"></h2><div class="prose" data-k="s5"></div>
+  <div id="tmDemo" class="card"></div><div class="prose" data-k="s5end"></div></section>
 
-    <section class="section section-machine" id="machine">
-      <div class="container">
-        <div class="section-heading centered light-heading">
-          <div class="section-kicker">04 / THE RECOGNIZING MACHINE</div>
-          <h2>Meet the <em>Turing Machine.</em></h2>
-          <p class="section-intro">Type-0 grammars generate exactly the recursively enumerable languages, which are the languages recognizable by a Turing Machine.</p>
-        </div>
-        <div class="machine-intro-grid">
-          <div class="machine-illustration">
-            <div class="machine-state">FINITE CONTROL <span>q₀</span></div>
-            <div class="machine-head"><span class="head-tip"></span><span>READ / WRITE HEAD</span></div>
-            <div class="machine-tape" aria-label="Turing machine tape with symbols x, c, y and blank cells"><div>□</div><div>x</div><div class="head-cell">c</div><div>y</div><div>□</div><div>□</div></div>
-            <div class="tape-direction"><span>← MOVE LEFT</span><span>MOVE RIGHT →</span></div>
-            <div class="machine-caption">A simplified view of a Turing Machine</div>
-          </div>
-          <div class="machine-copy">
-            <h3>A general-purpose model of computation</h3>
-            <p>A Turing Machine reads and writes symbols on a tape. Its finite control determines what to do next based on the current state and the symbol under the head.</p>
-            <div class="machine-parts">
-              <div><span class="part-icon">▤</span><p><strong>Tape</strong><small>Stores symbols and acts as memory.</small></p></div>
-              <div><span class="part-icon">↔</span><p><strong>Read/write head</strong><small>Reads, writes, and moves left or right.</small></p></div>
-              <div><span class="part-icon">◉</span><p><strong>Finite control</strong><small>Tracks the current state and chooses a transition.</small></p></div>
-            </div>
-          </div>
-        </div>
+<section id="video"><h2 data-k="h6"></h2><div id="videoBox"></div></section>
+<section id="about"><h2 data-k="h7"></h2><div id="authorBox"></div></section>
+<section id="quiz"><h2 data-k="h8"></h2><div id="quizBox" class="card"></div></section>
+<section id="glossary"><h2 data-k="h9"></h2><div id="glossBox"></div></section>
+<section id="refs"><h2 data-k="h10"></h2><div class="prose" data-k="refs"></div></section>
+</main>
 
-        <div class="recognizer-lab">
-          <div class="recognizer-heading"><div><span class="lab-eyebrow">TRY IT YOURSELF</span><h3>Does this input belong to the example language?</h3><p>Our sample grammar generates only the string <code>xcy</code>.</p></div><span class="recognizer-tag">SAMPLE RECOGNIZER</span></div>
-          <div class="recognizer-input-row"><label for="tmInput">INPUT STRING</label><div class="input-with-button"><input id="tmInput" type="text" value="xcy" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="inputHint" /><button class="button button-primary" id="runMachine">Run machine <span>→</span></button></div><small id="inputHint">Try xcy, xaby, or another string.</small></div>
-          <div class="recognizer-steps" id="machineSteps" aria-live="polite">
-            <div class="recognizer-step active"><span class="recognizer-step-number">01</span><div><strong>Read input</strong><small>The machine receives the input string.</small></div><span class="step-status">READY</span></div>
-            <div class="recognizer-step"><span class="recognizer-step-number">02</span><div><strong>Explore derivation</strong><small>Simulate the grammar's production rules.</small></div><span class="step-status">WAITING</span></div>
-            <div class="recognizer-step"><span class="recognizer-step-number">03</span><div><strong>Compare strings</strong><small>Check whether the generated string matches the input.</small></div><span class="step-status">WAITING</span></div>
-          </div>
-          <div class="recognizer-result" id="machineResult" aria-live="polite"><span class="result-icon">◎</span><div><strong>Ready to run</strong><p>Enter an input and run the sample recognizer.</p></div></div>
-        </div>
-        <div class="theory-warning"><span class="warning-mark">!</span><div><strong>Important theoretical distinction: recognizer vs. decider</strong><p>A Turing Machine recognizing a Type-0 language is guaranteed to accept inputs that are in the language. For an input that is not in the language, it may reject or run forever. This is why Type-0 languages are called <em>recursively enumerable</em> (or Turing-recognizable), not necessarily decidable. The demo above is only a finite example—not a universal Type-0 decision procedure.</p></div></div>
-      </div>
-    </section>
-
-    <section class="section section-summary">
-      <div class="container summary-grid">
-        <div><div class="section-kicker">05 / KEY TAKEAWAYS</div><h2>Keep these ideas<br /><em>in mind.</em></h2></div>
-        <div class="takeaways">
-          <div><span>01</span><p><strong>Type 0 means unrestricted.</strong> The left side must contain at least one nonterminal, while the right side may be any string.</p></div>
-          <div><span>02</span><p><strong>It is the broadest class in the hierarchy.</strong> It includes the language classes generated by Types 1, 2, and 3.</p></div>
-          <div><span>03</span><p><strong>Its computational counterpart is the Turing Machine.</strong> Type-0 languages are exactly the recursively enumerable languages.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-quiz" id="quiz">
-      <div class="container quiz-layout">
-        <div class="quiz-intro"><div class="section-kicker">CHECK YOUR UNDERSTANDING</div><h2>Quick <em>knowledge check.</em></h2><p>Test the key ideas from this guide. Choose an answer to see instant feedback.</p><div class="quiz-score"><span class="score-number" id="scoreNumber">0/4</span><span>correct answers</span></div></div>
-        <div class="quiz-panel">
-          <div class="quiz-progress"><span id="quizProgressLabel">QUESTION 01 / 04</span><div><i id="quizProgressBar"></i></div></div>
-          <div id="quizContent">
-            <h3 class="quiz-question">What condition must the left-hand side of a Type-0 production rule satisfy?</h3>
-            <div class="quiz-options">
-              <button class="quiz-option" data-answer="a"><span>A</span> It must be exactly one nonterminal.</button>
-              <button class="quiz-option" data-answer="b"><span>B</span> It must contain at least one nonterminal.</button>
-              <button class="quiz-option" data-answer="c"><span>C</span> It must contain only terminals.</button>
-              <button class="quiz-option" data-answer="d"><span>D</span> It must be longer than the right side.</button>
-            </div>
-            <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
-            <div class="quiz-actions"><button class="button button-primary" id="nextQuestion" disabled>Next question →</button></div>
-          </div>
-          <div class="quiz-finish hidden" id="quizFinish"><div class="finish-icon">✓</div><h3>Quiz completed!</h3><p id="finalScoreText">You scored 0 out of 4.</p><button class="button button-primary" id="restartQuiz">Try again ↺</button></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-references">
-      <div class="container references-wrap">
-        <div><div class="section-kicker">FURTHER READING</div><h2>References & <em>resources.</em></h2><p class="section-intro">Use these academic resources to explore the formal definitions and proofs in more depth.</p></div>
-        <ol class="references-list">
-          <li><div><strong>Grammars and Turing Machines</strong><small>University of Texas at Austin · Course handout</small></div><a href="https://www.cs.utexas.edu/~cline/ear/automata/CS341-Fall-2004-Packet/1-LectureNotes/Turing.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Grammars and Turing Machines handout">↗</a></li>
-          <li><div><strong>Automata Theory and Formal Languages</strong><small>Brown University · Course reading</small></div><a href="https://cs.brown.edu/courses/csci1810/fall-2024/resources/ch2_readings/automata_theory_and_formal_languages.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Brown University reading">↗</a></li>
-          <li><div><strong>Formal Languages, Automata and Compilers</strong><small>Alexandru Ioan Cuza University · Lecture notes</small></div><a href="https://edu.info.uaic.ro/limbaje-formale-automate-si-compilatoare/lectures/LFAC01en.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open formal languages lecture notes">↗</a></li>
-          <li><div><strong>Introduction to the Theory of Computation</strong><small>Michael Sipser · Textbook</small></div><span class="reference-tag">BOOK</span></li>
-        </ol>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-top"><a class="brand footer-brand" href="#top"><span class="brand-mark">U<span>G</span></span><span class="brand-name">FORMAL<span>LANGUAGES</span></span></a><p>A visual guide to Type-0 Unrestricted Grammar<br />and its place in the Theory of Computation.</p><a class="back-top" href="#top">BACK TO TOP ↑</a></div>
-    <div class="container footer-bottom"><span>EDUCATIONAL PROJECT · THEORY OF COMPUTATION</span><span>BUILT FOR LEARNING</span></div>
-  </footer>
+<footer id="footer"></footer>
+<button id="toTop" aria-label="Back to top">↑</button>
+<script src="js/script.js"></script>
 </body>
 </html>
