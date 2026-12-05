@@ -1,7 +1,7 @@
 /* ================= EDIT THIS BLOCK ================= */
 const SITE_CONFIG = {
   defaultLang: "en",                              // "en" or "id"
-  youtubeUrl: "PASTE_YOUR_YOUTUBE_LINK_HERE",     // watch?v=ID, youtu.be/ID or shorts/ID
+  youtubeUrl: "https://youtu.be/tDPanMekGho",     // watch?v=ID, youtu.be/ID or shorts/ID
   student: {
     name: "Andi Ahmad Zaidun Dhiyaulhaq",
     nim: "D121251001",
