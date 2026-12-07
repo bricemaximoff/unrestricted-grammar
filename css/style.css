@@ -59,3 +59,6 @@ footer a{margin:0 6px}
 #toTop{position:fixed;right:18px;bottom:18px;border-radius:50%;width:44px;height:44px;display:none;padding:0}
 @media(max-width:820px){#menuBtn{display:block;margin-left:auto;order:3}.lang{order:2}.nav{flex-wrap:wrap}#menu{display:none;order:4;flex-basis:100%;flex-direction:column}#menu.open{display:flex}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* Added with the CFL/Applications pages: slightly tighter nav so 10 links fit */
+.nav{gap:10px}#menu a{padding:6px 7px;font-size:.84rem}#menu a.newpg{color:var(--ac2)}

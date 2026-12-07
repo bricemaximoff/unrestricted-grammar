@@ -1,18 +1,4 @@
-/* ================= EDIT THIS BLOCK ================= */
-const SITE_CONFIG = {
-  defaultLang: "en",                              // "en" or "id"
-  youtubeUrl: "https://youtu.be/tDPanMekGho",     // watch?v=ID, youtu.be/ID or shorts/ID
-  student: {
-    name: "Andi Ahmad Zaidun Dhiyaulhaq",
-    nim: "D121251001",
-    className: "Class A",
-    studyProgram: "Informatics Engineering",
-    university: "Universitas Hasanuddin",
-    course: "Formal Language and Automata Theory",
-    project: "Unrestricted Grammar"
-  }
-};
-/* =================================================== */
+/* SITE_CONFIG now lives in js/config.js (loaded before this file). */
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -23,6 +9,7 @@ const mb = (x) => `<div class="math">${x}</div>`;
 const L = {
 en: {
   nav: ["Home","Overview","Chomsky Hierarchy","Production Rules","Turing Machine","Video","About","Quiz"],
+  navPages: ["Context-Free Language","Applications"],
   heroTag: "FORMAL LANGUAGE & AUTOMATA THEORY", heroTitle: "Unrestricted Grammar",
   heroSub: "Understanding Type-0 Grammar in the Chomsky Hierarchy.",
   heroBody: `<p>Unrestricted Grammar, also known as <b>Type-0 Grammar</b> or <b>Phrase-Structure Grammar</b>, is the most general grammar type in the Chomsky Hierarchy. It generates languages through production rules with very few structural restrictions.</p><p>Technically, it is equivalent in expressive power to <b>Turing Machines</b>, which makes it central to theoretical computer science.</p>`,
@@ -78,6 +65,7 @@ en: {
 },
 id: {
   nav: ["Beranda","Ikhtisar","Hierarki Chomsky","Aturan Produksi","Mesin Turing","Video","Tentang","Kuis"],
+  navPages: ["Bahasa Bebas-Konteks","Penerapan"],
   heroTag: "TEORI BAHASA FORMAL & AUTOMATA", heroTitle: "Tata Bahasa Tak Terbatas",
   heroSub: "Memahami Tata Bahasa Tipe-0 (Unrestricted Grammar) dalam Hierarki Chomsky.",
   heroBody: `<p>Tata Bahasa Tak Terbatas (Unrestricted Grammar), juga disebut <b>Tata Bahasa Tipe-0</b> atau <b>Phrase-Structure Grammar</b>, adalah jenis tata bahasa paling umum dalam Hierarki Chomsky. Tata bahasa ini menghasilkan bahasa melalui aturan produksi dengan batasan struktural yang sangat sedikit.</p><p>Secara teknis, daya ekspresinya setara dengan <b>Mesin Turing (Turing Machine)</b>, sehingga sangat penting dalam ilmu komputer teoretis.</p>`,
@@ -265,6 +253,7 @@ function applyLang() {
   document.documentElement.lang = lang;
   $$("[data-k]").forEach((el) => { if (T[el.dataset.k] !== undefined) el.innerHTML = T[el.dataset.k]; });
   $("#menu").innerHTML = T.nav.map((n, i) => `<a href="#${IDS[i]}">${n}</a>`).join("");
+  $("#menu").innerHTML += ["context-free-language.html","applications-of-formal-languages-and-automata.html"].map((h, i) => `<a class="newpg" href="${h}">${T.navPages[i]}</a>`).join("");
   $$("#menu a").forEach((a) => a.onclick = () => $("#menu").classList.remove("open"));
   $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
   $("#toTop").setAttribute("aria-label", T.top);
